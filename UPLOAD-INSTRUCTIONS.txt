@@ -1,0 +1,9 @@
+JOROM BOOKS IMAGE FIX
+
+Upload these files directly into the MAIN repository folder (same place as index.html).
+1. Replace index.html with the index.html in this package.
+2. Upload collection-01.jpg through collection-10.jpg into the same main folder.
+Do not put the images inside another folder.
+
+Keep cover.jpg, page-001.jpg through page-010.jpg, back-cover.jpg,
+and firebase-config.js already in the repository.
