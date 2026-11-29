@@ -3,80 +3,215 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jorom Books | The Diary of an Awkward Kid</title>
+<title>Jorom Books | Read • Learn • Enjoy</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f2f6f3;color:#17251d}
-header{background:#126b43;color:white;padding:20px;text-align:center}header h1{margin:0}
-.container{max-width:850px;margin:auto;padding:18px}.card{background:white;padding:20px;margin:15px 0;border-radius:12px;box-shadow:0 2px 8px #0001}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f6f3;color:#17251d}
+header{background:#126b43;color:white;padding:20px;text-align:center}
+header h1{margin:0}
+.container{max-width:1000px;margin:auto;padding:18px}
+.card{background:white;padding:20px;margin:15px 0;border-radius:12px;box-shadow:0 2px 8px #0001}
 .cover{width:190px;max-width:80%;display:block;margin:15px auto;border-radius:8px}
 button{border:0;padding:13px 18px;border-radius:7px;background:#126b43;color:white;font-size:16px;margin:5px 3px;cursor:pointer}
-button.secondary{background:#245d9b}button:disabled{background:#999}
+button.secondary{background:#245d9b}
+button:disabled{background:#999;cursor:not-allowed}
 input{display:block;width:100%;padding:13px;margin:10px 0;border:1px solid #bbb;border-radius:7px;font-size:16px}
-#reader{display:none;text-align:center}#pageImage{width:100%;max-width:650px;height:auto;border:1px solid #ddd;background:white}
+#reader{display:none;text-align:center}
+#pageImage{width:100%;max-width:650px;height:auto;border:1px solid #ddd;background:white}
 #status{padding:12px;background:#e8f4ec;border-radius:7px;margin:10px 0;color:#145b37}
-.small{font-size:13px;color:#666}footer{text-align:center;padding:20px;color:#666}
+.small{font-size:13px;color:#666}
+footer{text-align:center;padding:20px;color:#666}
+.collection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.book-card{border:1px solid #e2e8e3;border-radius:10px;padding:10px;text-align:center;background:#fbfdfb}
+.book-card img{width:100%;height:auto;display:block;border-radius:7px}
+.book-card h3{font-size:16px;margin:10px 0 5px}
+.book-card p{font-size:13px;color:#666;margin:5px 0}
+.book-card button{font-size:14px;padding:10px}
+@media(min-width:650px){.collection-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <header><h1>JOROM BOOKS</h1><p>Read • Learn • Enjoy</p></header>
 <div class="container">
+
 <section class="card" id="home">
-<h2>The Diary of an Awkward Kid</h2><p><strong>Author:</strong> Jorom Ongaga</p>
-<img src="cover.jpg" class="cover" alt="The Diary of an Awkward Kid book cover" onerror="this.style.display='none'">
-<p>Enjoy the first 10 pages of this book free.</p><button id="startButton">START READING FREE</button>
+<h2>The Diary of an Awkward Kid</h2>
+<p><strong>Author:</strong> Jorom Ongaga</p>
+<img src="cover.jpg" class="cover" alt="The Diary of an Awkward Kid front cover" onerror="this.style.display='none'">
+<p>Enjoy the first 10 pages of this book free.</p>
+<button id="startButton">START READING FREE</button>
 </section>
+
+<section class="card" id="collections">
+<h2>Our Book Collection</h2>
+<p>Explore stories from Jorom Books. More adventures are coming soon!</p>
+<div class="collection-grid">
+
+<article class="book-card">
+<img src="collections/collection-01.jpg" alt="The New Kid Nightmare book cover" loading="lazy">
+<h3>The New Kid Nightmare</h3>
+<p>10-page free preview</p>
+<button class="read-collection" type="button">Read free preview</button>
+</article>
+
+<article class="book-card">
+<img src="collections/collection-02.jpg" alt="The Lunchbox Disaster book cover" loading="lazy">
+<h3>The Lunchbox Disaster</h3>
+<p>Coming soon</p>
+<button type="button" disabled>Coming soon</button>
+</article>
+
+<article class="book-card">
+<img src="collections/collection-03.jpg" alt="My Worst Birthday Ever book cover" loading="lazy">
+<h3>My Worst Birthday Ever</h3>
+<p>Coming soon</p>
+<button type="button" disabled>Coming soon</button>
+</article>
+
+<article class="book-card">
+<img src="collections/collection-04.jpg" alt="The Talent Show Trap book cover" loading="lazy">
+<h3>The Talent Show Trap</h3>
+<p>Coming soon</p>
+<button type="button" disabled>Coming soon</button>
+</article>
+
+<article class="book-card">
+<img src="collections/collection-05.jpg" alt="The Class Trip Catastrophe book cover" loading="lazy">
+<h3>The Class Trip Catastrophe</h3>
+<p>Coming soon</p>
+<button type="button" disabled>Coming soon</button>
+</article>
+
+<article class="book-card">
+<img src="collections/collection-06.jpg" alt="The Secret Club book cover" loading="lazy">
+<h3>The Secret Club</h3>
+<p>Coming soon</p>
+<button type="button" disabled>Coming soon</button>
+</article>
+
+<article class="book-card">
+<img src="collections/collection-07.jpg" alt="The Great Mix-Up book cover" loading="lazy">
+<h3>The Great Mix-Up</h3>
+<p>Coming soon</p>
+<button type="button" disabled>Coming soon</button>
+</article>
+
+<article class="book-card">
+<img src="collections/collection-08.jpg" alt="The Homework Curse book cover" loading="lazy">
+<h3>The Homework Curse</h3>
+<p>Coming soon</p>
+<button type="button" disabled>Coming soon</button>
+</article>
+
+<article class="book-card">
+<img src="collections/collection-09.jpg" alt="The School Election Mess book cover" loading="lazy">
+<h3>The School Election Mess</h3>
+<p>Coming soon</p>
+<button type="button" disabled>Coming soon</button>
+</article>
+
+<article class="book-card">
+<img src="collections/collection-10.jpg" alt="The Awkward Christmas book cover" loading="lazy">
+<h3>The Awkward Christmas</h3>
+<p>Coming soon</p>
+<button type="button" disabled>Coming soon</button>
+</article>
+</div>
+</section>
+
 <section class="card" id="account">
 <h2>Reader Account</h2><p>Create an account or sign in to continue reading.</p>
 <div id="status">Checking account status...</div>
 <input id="email" type="email" placeholder="Enter your email address">
 <input id="password" type="password" placeholder="Enter your password">
-<button id="createButton">Create Account</button><button id="loginButton" class="secondary">Sign In</button>
+<button id="createButton">Create Account</button>
+<button id="loginButton" class="secondary">Sign In</button>
 <button id="logoutButton" style="display:none">Sign Out</button>
 <p class="small">Use the same email and password whenever you return to Jorom Books.</p>
 </section>
+
 <section class="card" id="reader">
-<h2>The Diary of an Awkward Kid</h2><p id="pageNumber">Page 1 of 10 free pages</p>
-<img id="pageImage" src="" alt="Book page"><p id="imageMessage" class="small"></p>
+<h2>The Diary of an Awkward Kid</h2>
+<p id="pageNumber">Page 1 of 10 free pages</p>
+<img id="pageImage" src="" alt="Book page">
+<p id="imageMessage" class="small"></p>
 <div><button id="previousButton" class="secondary">Previous</button><button id="nextButton">Next</button></div>
 <button id="backButton" class="secondary">Back to Home</button>
 </section>
-<section class="card"><h3>Continue the book</h3><p>Pages 1–10 are the free preview.</p>
+
+<section class="card">
+<h3>Continue the book</h3>
+<p>Pages 1–10 are the free preview.</p>
 <p>The remaining pages are planned for a one-time payment of KSh 100.</p>
-<p class="small">Online payment and access to the remaining pages are not yet connected.</p></section>
+<p class="small">Online payment and access to the remaining pages are not yet connected.</p>
+</section>
 </div>
+
 <footer><p>© Jorom Books</p><p>The Diary of an Awkward Kid — Jorom Ongaga</p></footer>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,setPersistence,browserLocalPersistence} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { firebaseConfig } from "./firebase-config.js";
+
 const app=initializeApp(firebaseConfig),auth=getAuth(app);
-const statusBox=document.getElementById("status"),reader=document.getElementById("reader"),account=document.getElementById("account"),home=document.getElementById("home");
+const statusBox=document.getElementById("status"),reader=document.getElementById("reader"),account=document.getElementById("account"),home=document.getElementById("home"),collections=document.getElementById("collections");
 const emailInput=document.getElementById("email"),passwordInput=document.getElementById("password");
 const createButton=document.getElementById("createButton"),loginButton=document.getElementById("loginButton"),logoutButton=document.getElementById("logoutButton");
 let currentUser=null,currentPage=1,pendingReadPage=null;
+const TOTAL_STORY_PAGES=10,BACK_COVER_PAGE=11;
+
 await setPersistence(auth,browserLocalPersistence);
 function showMessage(message){statusBox.textContent=message}
 function openReader(page){
  if(!currentUser){pendingReadPage=page;reader.style.display="none";account.scrollIntoView({behavior:"smooth"});showMessage("Please sign in. Your reading page will open automatically after sign-in.");return}
- currentPage=Math.max(1,Math.min(10,page));home.style.display="none";account.style.display="none";reader.style.display="block";displayPage();window.scrollTo({top:0,behavior:"smooth"})
+ currentPage=Math.max(1,Math.min(BACK_COVER_PAGE,page));
+ home.style.display="none";collections.style.display="none";account.style.display="none";reader.style.display="block";
+ displayPage();window.scrollTo({top:0,behavior:"smooth"});
 }
 function displayPage(){
  const image=document.getElementById("pageImage"),message=document.getElementById("imageMessage");
- const fileName="page-"+String(currentPage).padStart(3,"0")+".jpg";
- image.style.display="block";message.textContent="Loading page...";image.src=fileName;
- image.onerror=()=>{image.style.display="none";message.textContent="This page image is not available yet. Please check that "+fileName+" exists in the repository."};
+ const fileName=currentPage===BACK_COVER_PAGE?"back-cover.jpg":"page-"+String(currentPage).padStart(3,"0")+".jpg";
+ image.style.display="block";message.textContent="Loading...";image.src=fileName;
+ image.onerror=()=>{image.style.display="none";message.textContent="Image not found: "+fileName+". Please check that the file exists in the main repository folder."};
  image.onload=()=>{message.textContent=""};
- document.getElementById("pageNumber").textContent="Page "+currentPage+" of 10 free pages";
- document.getElementById("previousButton").disabled=currentPage===1;document.getElementById("nextButton").disabled=currentPage===10;
+ document.getElementById("pageNumber").textContent=currentPage===BACK_COVER_PAGE?"Back Cover":"Page "+currentPage+" of "+TOTAL_STORY_PAGES+" free pages";
+ document.getElementById("previousButton").disabled=currentPage===1;
+ document.getElementById("nextButton").disabled=currentPage===BACK_COVER_PAGE;
+ document.getElementById("nextButton").textContent=currentPage===TOTAL_STORY_PAGES?"View Back Cover":"Next";
 }
 document.getElementById("startButton").addEventListener("click",()=>openReader(1));
-document.getElementById("nextButton").addEventListener("click",()=>{if(currentPage<10)openReader(currentPage+1)});
+document.querySelector(".read-collection").addEventListener("click",()=>openReader(1));
+document.getElementById("nextButton").addEventListener("click",()=>{if(currentPage<BACK_COVER_PAGE)openReader(currentPage+1)});
 document.getElementById("previousButton").addEventListener("click",()=>{if(currentPage>1)openReader(currentPage-1)});
-document.getElementById("backButton").addEventListener("click",()=>{reader.style.display="none";home.style.display="block";account.style.display="block";window.scrollTo({top:0,behavior:"smooth"})});
-createButton.addEventListener("click",async()=>{const email=emailInput.value.trim(),password=passwordInput.value;if(!email||!password){showMessage("Please enter your email and password.");return}try{await createUserWithEmailAndPassword(auth,email,password);showMessage("Account created successfully. Opening your book...")}catch(error){showMessage("Account error: "+error.message)}});
-loginButton.addEventListener("click",async()=>{const email=emailInput.value.trim(),password=passwordInput.value;if(!email||!password){showMessage("Please enter your email and password.");return}try{await signInWithEmailAndPassword(auth,email,password);showMessage("Signed in successfully. Opening your book...")}catch(error){showMessage("Sign-in error: "+error.message)}});
-logoutButton.addEventListener("click",async()=>{try{await signOut(auth);pendingReadPage=null;reader.style.display="none";home.style.display="block";account.style.display="block";showMessage("You have signed out.")}catch(error){showMessage("Sign-out error: "+error.message)}});
-onAuthStateChanged(auth,(user)=>{currentUser=user;if(user){showMessage("You are signed in as "+user.email);createButton.style.display="none";loginButton.style.display="none";logoutButton.style.display="inline-block";if(pendingReadPage!==null){const pageToOpen=pendingReadPage;pendingReadPage=null;openReader(pageToOpen)}}else{showMessage("Please create an account or sign in to read.");createButton.style.display="inline-block";loginButton.style.display="inline-block";logoutButton.style.display="none"}});
+document.getElementById("backButton").addEventListener("click",()=>{
+ reader.style.display="none";home.style.display="block";collections.style.display="block";account.style.display="block";window.scrollTo({top:0,behavior:"smooth"});
+});
+createButton.addEventListener("click",async()=>{
+ const email=emailInput.value.trim(),password=passwordInput.value;
+ if(!email||!password){showMessage("Please enter your email and password.");return}
+ try{await createUserWithEmailAndPassword(auth,email,password);showMessage("Account created successfully. Opening your book...")}
+ catch(error){showMessage("Account error: "+error.message)}
+});
+loginButton.addEventListener("click",async()=>{
+ const email=emailInput.value.trim(),password=passwordInput.value;
+ if(!email||!password){showMessage("Please enter your email and password.");return}
+ try{await signInWithEmailAndPassword(auth,email,password);showMessage("Signed in successfully. Opening your book...")}
+ catch(error){showMessage("Sign-in error: "+error.message)}
+});
+logoutButton.addEventListener("click",async()=>{
+ try{await signOut(auth);pendingReadPage=null;reader.style.display="none";home.style.display="block";collections.style.display="block";account.style.display="block";showMessage("You have signed out.")}
+ catch(error){showMessage("Sign-out error: "+error.message)}
+});
+onAuthStateChanged(auth,(user)=>{
+ currentUser=user;
+ if(user){
+  showMessage("You are signed in as "+user.email);createButton.style.display="none";loginButton.style.display="none";logoutButton.style.display="inline-block";
+  if(pendingReadPage!==null){const pageToOpen=pendingReadPage;pendingReadPage=null;openReader(pageToOpen)}
+ }else{
+  showMessage("Please create an account or sign in to read.");createButton.style.display="inline-block";loginButton.style.display="inline-block";logoutButton.style.display="none";
+ }
+});
 </script>
 </body>
 </html>
