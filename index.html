@@ -46,7 +46,6 @@ footer{text-align:center;padding:20px;color:#666}
 <h2>Our Book Collection</h2>
 <p>Explore stories from Jorom Books. More adventures are coming soon!</p>
 <div class="collection-grid">
-
 <article class="book-card">
 <img src="collection-01.jpg" alt="The New Kid Nightmare book cover" loading="lazy">
 <h3>The New Kid Nightmare</h3>
@@ -55,66 +54,43 @@ footer{text-align:center;padding:20px;color:#666}
 </article>
 
 <article class="book-card">
-<img src="collection-02.jpg" alt="The Lunchbox Disaster book cover" loading="lazy">
+<img src="lunchbox-disaster/cover.png" alt="The Lunchbox Disaster book cover" loading="lazy" onerror="this.style.display='none'">
 <h3>The Lunchbox Disaster</h3>
-<p>Coming soon</p>
-<button type="button" disabled>Coming soon</button>
+<p>Illustrated story — pages 10–12 currently added</p>
+<button id="lunchboxButton" type="button">Open book</button>
 </article>
 
 <article class="book-card">
 <img src="collection-03.jpg" alt="My Worst Birthday Ever book cover" loading="lazy">
-<h3>My Worst Birthday Ever</h3>
-<p>Coming soon</p>
-<button type="button" disabled>Coming soon</button>
+<h3>My Worst Birthday Ever</h3><p>Coming soon</p><button type="button" disabled>Coming soon</button>
 </article>
-
 <article class="book-card">
 <img src="collection-04.jpg" alt="The Talent Show Trap book cover" loading="lazy">
-<h3>The Talent Show Trap</h3>
-<p>Coming soon</p>
-<button type="button" disabled>Coming soon</button>
+<h3>The Talent Show Trap</h3><p>Coming soon</p><button type="button" disabled>Coming soon</button>
 </article>
-
 <article class="book-card">
 <img src="collection-05.jpg" alt="The Class Trip Catastrophe book cover" loading="lazy">
-<h3>The Class Trip Catastrophe</h3>
-<p>Coming soon</p>
-<button type="button" disabled>Coming soon</button>
+<h3>The Class Trip Catastrophe</h3><p>Coming soon</p><button type="button" disabled>Coming soon</button>
 </article>
-
 <article class="book-card">
 <img src="collection-06.jpg" alt="The Secret Club book cover" loading="lazy">
-<h3>The Secret Club</h3>
-<p>Coming soon</p>
-<button type="button" disabled>Coming soon</button>
+<h3>The Secret Club</h3><p>Coming soon</p><button type="button" disabled>Coming soon</button>
 </article>
-
 <article class="book-card">
 <img src="collection-07.jpg" alt="The Great Mix-Up book cover" loading="lazy">
-<h3>The Great Mix-Up</h3>
-<p>Coming soon</p>
-<button type="button" disabled>Coming soon</button>
+<h3>The Great Mix-Up</h3><p>Coming soon</p><button type="button" disabled>Coming soon</button>
 </article>
-
 <article class="book-card">
 <img src="collection-08.jpg" alt="The Homework Curse book cover" loading="lazy">
-<h3>The Homework Curse</h3>
-<p>Coming soon</p>
-<button type="button" disabled>Coming soon</button>
+<h3>The Homework Curse</h3><p>Coming soon</p><button type="button" disabled>Coming soon</button>
 </article>
-
 <article class="book-card">
 <img src="collection-09.jpg" alt="The School Election Mess book cover" loading="lazy">
-<h3>The School Election Mess</h3>
-<p>Coming soon</p>
-<button type="button" disabled>Coming soon</button>
+<h3>The School Election Mess</h3><p>Coming soon</p><button type="button" disabled>Coming soon</button>
 </article>
-
 <article class="book-card">
 <img src="collection-10.jpg" alt="The Awkward Christmas book cover" loading="lazy">
-<h3>The Awkward Christmas</h3>
-<p>Coming soon</p>
-<button type="button" disabled>Coming soon</button>
+<h3>The Awkward Christmas</h3><p>Coming soon</p><button type="button" disabled>Coming soon</button>
 </article>
 </div>
 </section>
@@ -131,7 +107,7 @@ footer{text-align:center;padding:20px;color:#666}
 </section>
 
 <section class="card" id="reader">
-<h2>The Diary of an Awkward Kid</h2>
+<h2 id="readerTitle">The Diary of an Awkward Kid</h2>
 <p id="pageNumber">Page 1 of 10 free pages</p>
 <img id="pageImage" src="" alt="Book page">
 <p id="imageMessage" class="small"></p>
@@ -141,13 +117,12 @@ footer{text-align:center;padding:20px;color:#666}
 
 <section class="card">
 <h3>Continue the book</h3>
-<p>Pages 1–10 are the free preview.</p>
+<p>Pages 1–10 of The Diary of an Awkward Kid are the free preview.</p>
 <p>The remaining pages are planned for a one-time payment of KSh 100.</p>
 <p class="small">Online payment and access to the remaining pages are not yet connected.</p>
 </section>
 </div>
-
-<footer><p>© Jorom Books</p><p>The Diary of an Awkward Kid — Jorom Ongaga</p></footer>
+<footer><p>© Jorom Books</p><p>Stories by Jorom Ongaga</p></footer>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -158,32 +133,38 @@ const app=initializeApp(firebaseConfig),auth=getAuth(app);
 const statusBox=document.getElementById("status"),reader=document.getElementById("reader"),account=document.getElementById("account"),home=document.getElementById("home"),collections=document.getElementById("collections");
 const emailInput=document.getElementById("email"),passwordInput=document.getElementById("password");
 const createButton=document.getElementById("createButton"),loginButton=document.getElementById("loginButton"),logoutButton=document.getElementById("logoutButton");
-let currentUser=null,currentPage=1,pendingReadPage=null;
-const TOTAL_STORY_PAGES=10,BACK_COVER_PAGE=11;
-
+let currentUser=null,currentPage=1,pendingRead=null,activeBook="diary";
+const diaryTotal=10,diaryBackCover=11,lunchboxTotal=25;
 await setPersistence(auth,browserLocalPersistence);
 function showMessage(message){statusBox.textContent=message}
-function openReader(page){
- if(!currentUser){pendingReadPage=page;reader.style.display="none";account.scrollIntoView({behavior:"smooth"});showMessage("Please sign in. Your reading page will open automatically after sign-in.");return}
- currentPage=Math.max(1,Math.min(BACK_COVER_PAGE,page));
+function openReader(book,page){
+ if(!currentUser){pendingRead={book,page};reader.style.display="none";account.scrollIntoView({behavior:"smooth"});showMessage("Please sign in. Your selected book will open automatically after sign-in.");return}
+ activeBook=book;currentPage=page;
  home.style.display="none";collections.style.display="none";account.style.display="none";reader.style.display="block";
+ document.getElementById("readerTitle").textContent=book==="diary"?"The Diary of an Awkward Kid":"The Lunchbox Disaster";
  displayPage();window.scrollTo({top:0,behavior:"smooth"});
 }
 function displayPage(){
  const image=document.getElementById("pageImage"),message=document.getElementById("imageMessage");
- const fileName=currentPage===BACK_COVER_PAGE?"back-cover.jpg":"page-"+String(currentPage).padStart(3,"0")+".jpg";
+ let fileName,limit;
+ if(activeBook==="diary"){
+  limit=diaryBackCover;fileName=currentPage===diaryBackCover?"back-cover.jpg":"page-"+String(currentPage).padStart(3,"0")+".jpg";
+ }else{
+  limit=lunchboxTotal;fileName="lunchbox-disaster/page-"+String(currentPage).padStart(3,"0")+".png";
+ }
  image.style.display="block";message.textContent="Loading...";image.src=fileName;
- image.onerror=()=>{image.style.display="none";message.textContent="Image not found: "+fileName+". Please check that the file exists in the main repository folder."};
+ image.onerror=()=>{image.style.display="none";message.textContent="This illustration is not uploaded yet. Expected file: "+fileName};
  image.onload=()=>{message.textContent=""};
- document.getElementById("pageNumber").textContent=currentPage===BACK_COVER_PAGE?"Back Cover":"Page "+currentPage+" of "+TOTAL_STORY_PAGES+" free pages";
+ document.getElementById("pageNumber").textContent=activeBook==="diary"?(currentPage===diaryBackCover?"Back Cover":"Page "+currentPage+" of 10 free pages"):"Page "+currentPage+" of 25 planned pages";
  document.getElementById("previousButton").disabled=currentPage===1;
- document.getElementById("nextButton").disabled=currentPage===BACK_COVER_PAGE;
- document.getElementById("nextButton").textContent=currentPage===TOTAL_STORY_PAGES?"View Back Cover":"Next";
+ document.getElementById("nextButton").disabled=currentPage===limit;
+ document.getElementById("nextButton").textContent=(activeBook==="diary"&&currentPage===diaryTotal)?"View Back Cover":"Next";
 }
-document.getElementById("startButton").addEventListener("click",()=>openReader(1));
-document.querySelector(".read-collection").addEventListener("click",()=>openReader(1));
-document.getElementById("nextButton").addEventListener("click",()=>{if(currentPage<BACK_COVER_PAGE)openReader(currentPage+1)});
-document.getElementById("previousButton").addEventListener("click",()=>{if(currentPage>1)openReader(currentPage-1)});
+document.getElementById("startButton").addEventListener("click",()=>openReader("diary",1));
+document.querySelector(".read-collection").addEventListener("click",()=>openReader("diary",1));
+document.getElementById("lunchboxButton").addEventListener("click",()=>openReader("lunchbox",1));
+document.getElementById("nextButton").addEventListener("click",()=>{const limit=activeBook==="diary"?diaryBackCover:lunchboxTotal;if(currentPage<limit)openReader(activeBook,currentPage+1)});
+document.getElementById("previousButton").addEventListener("click",()=>{if(currentPage>1)openReader(activeBook,currentPage-1)});
 document.getElementById("backButton").addEventListener("click",()=>{
  reader.style.display="none";home.style.display="block";collections.style.display="block";account.style.display="block";window.scrollTo({top:0,behavior:"smooth"});
 });
@@ -200,14 +181,14 @@ loginButton.addEventListener("click",async()=>{
  catch(error){showMessage("Sign-in error: "+error.message)}
 });
 logoutButton.addEventListener("click",async()=>{
- try{await signOut(auth);pendingReadPage=null;reader.style.display="none";home.style.display="block";collections.style.display="block";account.style.display="block";showMessage("You have signed out.")}
+ try{await signOut(auth);pendingRead=null;reader.style.display="none";home.style.display="block";collections.style.display="block";account.style.display="block";showMessage("You have signed out.")}
  catch(error){showMessage("Sign-out error: "+error.message)}
 });
 onAuthStateChanged(auth,(user)=>{
  currentUser=user;
  if(user){
   showMessage("You are signed in as "+user.email);createButton.style.display="none";loginButton.style.display="none";logoutButton.style.display="inline-block";
-  if(pendingReadPage!==null){const pageToOpen=pendingReadPage;pendingReadPage=null;openReader(pageToOpen)}
+  if(pendingRead){const selection=pendingRead;pendingRead=null;openReader(selection.book,selection.page)}
  }else{
   showMessage("Please create an account or sign in to read.");createButton.style.display="inline-block";loginButton.style.display="inline-block";logoutButton.style.display="none";
  }
